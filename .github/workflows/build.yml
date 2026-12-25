@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Tes mesin penilaian
+        run: dotnet run --project tests/SketchDrill.Tests -c Release
+      - name: Build aplikasi
+        run: dotnet publish src/SketchDrill.App -c Release -r win-x64 --self-contained false -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SketchDrill-win-x64
+          path: publish

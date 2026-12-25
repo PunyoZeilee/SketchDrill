@@ -1,0 +1,44 @@
+<UserControl x:Class="SketchDrill.Desktop.HsvPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Width="270">
+        <Grid x:Name="Square" Width="270" Height="220" Background="Transparent" ClipToBounds="True"
+              MouseLeftButtonDown="OnSquareDown" MouseMove="OnSquareMove" MouseLeftButtonUp="OnSquareUp">
+            <Rectangle x:Name="HueFill"/>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#00000000" Offset="0"/>
+                        <GradientStop Color="#FF000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Canvas IsHitTestVisible="False">
+                <Ellipse x:Name="Dot" Width="14" Height="14" Stroke="White" StrokeThickness="2"/>
+            </Canvas>
+        </Grid>
+        <Rectangle Height="16" Margin="0,8,0,0">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF0000" Offset="0"/>
+                    <GradientStop Color="#FFFF00" Offset="0.167"/>
+                    <GradientStop Color="#00FF00" Offset="0.333"/>
+                    <GradientStop Color="#00FFFF" Offset="0.5"/>
+                    <GradientStop Color="#0000FF" Offset="0.667"/>
+                    <GradientStop Color="#FF00FF" Offset="0.833"/>
+                    <GradientStop Color="#FF0000" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Slider x:Name="HueSlider" Minimum="0" Maximum="360" ValueChanged="OnHueChanged" IsMoveToPointEnabled="True"/>
+        <Border x:Name="Preview" Height="44" Margin="0,8,0,0" CornerRadius="10"/>
+    </StackPanel>
+</UserControl>
